@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Results</title>
+    <style>
+        /* General Styling */
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #f0f2f5; 
+            color: #1c1e21; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 2rem; 
+            margin: 0;
+            line-height: 1.6;
+        }
+        .container { 
+            background: white; 
+            padding: 2rem; 
+            border-radius: 12px; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08); 
+            width: 100%; 
+            max-width: 800px; 
+            text-align: center; 
+        }
+        h1 { 
+            color: #333; 
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            color: #606770;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        /* Result Cards */
+        .result-box { 
+            display: flex; 
+            justify-content: space-around; 
+            margin: 2rem 0; 
+            flex-wrap: wrap; 
+            gap: 1.5rem; 
+        }
+        .card { 
+            background: #f7f8fa; 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            border-top: 5px solid #6c757d; /* Default border for current plan */
+            flex: 1; 
+            min-width: 280px; 
+            text-align: left;
+        }
+        .card.recommended {
+            border-top-color: #28a745; /* Green border for recommended plan */
+        }
+        .card h2 { 
+            font-size: 1.25rem; 
+            color: #1c1e21; 
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        .card p {
+            font-size: 1rem;
+            color: #333;
+            margin: 0.5rem 0;
+        }
+        .card .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #000;
+        }
+        .card .total-score {
+            font-size: 1rem;
+            color: #606770;
+            font-weight: normal;
+        }
+        .card .grade-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            background-color: #5a67d8;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Plot and Explanation */
+        .plot-container {
+            margin-top: 2rem;
+        }
+        img { 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 8px; 
+            border: 1px solid #ddd;
+        }
+        .plot-explanation {
+            text-align: left;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #f7f8fa;
+            border-radius: 8px;
+        }
+        .plot-explanation h3 {
+            margin-top: 0;
+            color: #1c1e21;
+        }
+        .plot-explanation p {
+            color: #606770;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Action Button */
+        a.button { 
+            display: inline-block; 
+            margin-top: 2rem; 
+            background-color: #5a67d8; 
+            color: white; 
+            padding: 0.8rem 1.5rem; 
+            border-radius: 6px; 
+            text-decoration: none; 
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.2s; 
+        }
+        a.button:hover { 
+            background-color: #434190; 
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Study Plan Analysis</h1>
+        <p class="subtitle">Here are the predicted outcomes based on your current study habits and our model's recommendation.</p>
+        
+        <div class="result-box">
+            <div class="card">
+                <h2>With Your Current Plan</h2>
+                <p>Based on your current daily study hours, your predicted semester score is:</p>
+                <p><span class="score">{{ expected_current }}</span><span class="total-score"> / 60</span></p>
+                <p>Predicted Grade: <span class="grade-badge">{{ current_grade }}</span></p>
+            </div>
+            
+            <div class="card recommended">
+                <h2>With Recommended Plan</h2>
+                <p>To maximize your score, the model suggests studying for this many hours per day:</p>
+                <p><span class="score">{{ best_hours }}</span><span class="total-score"> Hours / Day</span></p>
+                <p>This could potentially raise your grade to: <span class="grade-badge">{{ best_grade }}</span> ({{ best_marks }} / 60)</p>
+            </div>
+        </div>
+        
+        <div class="plot-container">
+            <img src="data:image/png;base64,{{ plot_url }}" alt="Prediction Plot">
+        </div>
+        
+        <div class="plot-explanation">
+            <h3>How to Read the Graph</h3>
+            <p>
+                This graph shows how your predicted semester marks (vertical axis) change based on the number of hours you study each day (horizontal axis).
+                Your <strong>current plan is marked in red</strong>, and the <strong>optimal plan is marked in green</strong>. 
+                The orange dashed line shows the minimum score (24) needed to pass.
+            </p>
+        </div>
+        
+        <a href="{% url 'predict_page' %}" class="button">Analyze Another Scenario</a>
+    </div>
+</body>
+</html>
